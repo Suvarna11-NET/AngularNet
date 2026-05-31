@@ -1,0 +1,53 @@
+body {
+    background-color: #f2f2f2;
+}
+
+.container-fluid {
+    padding: 20px;
+}
+
+.card {
+    border-radius: 4px;
+}
+
+.card-header {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.form-bg {
+    background-color: #ffc107;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.form-control {
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #ff9800;
+    box-shadow: none;
+}
+
+.table th {
+    font-size: 13px;
+    text-align: center;
+}
+
+.table td {
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.btn-sm {
+    font-size: 12px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #fff3cd;
+}

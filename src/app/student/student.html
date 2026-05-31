@@ -1,0 +1,163 @@
+<div class="container-fluid mt-3">
+  <div class="row">
+
+    <!-- Student List -->
+    <div class="col-md-8">
+      <div class="card shadow border-warning">
+        <div class="card-header bg-warning fw-bold">
+          Student List
+        </div>
+
+        <div class="card-body p-0">
+
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0">
+
+              <thead class="table-dark">
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Email</th>
+                  <th>City</th>
+                  <th>State</th>
+                  <th>Pincode</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngFor="let item of studentList; let i = index">
+                  <td>{{i + 1}}</td>
+                  <td>{{item.studentName}}</td>
+                  <td>{{item.mobileNo}}</td>
+                  <td>{{item.email}}</td>
+                  <td>{{item.city}}</td>
+                  <td>{{item.state}}</td>
+                  <td>{{item.pincode}}</td>
+
+                  <td>
+                    <button
+                      class="btn btn-info btn-sm me-1"
+                      (click)="editStudent(item)">
+                      Edit
+                    </button>
+
+                    <button
+                      class="btn btn-danger btn-sm"
+                      (click)="deleteStudent(item.studentId)">
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Form -->
+    <div class="col-md-4">
+      <div class="card shadow border-warning">
+        <div class="card-header bg-warning fw-bold">
+          Add / Edit Student
+        </div>
+
+        <div class="card-body form-bg">
+
+          <div class="mb-3">
+            <label class="form-label">Student Name</label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="student.studentName"
+              placeholder="Enter student name">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Mobile No</label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="student.mobileNo"
+              placeholder="Enter mobile number">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              [(ngModel)]="student.email"
+              placeholder="Enter email">
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">City</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="student.city"
+                placeholder="City">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">State</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="student.state"
+                placeholder="State">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Pincode</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="student.pincode"
+                placeholder="Pincode">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Address Line 1</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="student.addressLine1"
+                placeholder="Address Line 1">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Address Line 2</label>
+            <textarea
+              class="form-control"
+              rows="3"
+              [(ngModel)]="student.addressLine2"
+              placeholder="Address Line 2"></textarea>
+          </div>
+
+          <button
+            class="btn btn-success me-2"
+            (click)="saveStudent()">
+            Save
+          </button>
+
+          <button
+            class="btn btn-secondary"
+            (click)="resetForm()">
+            Clear
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
